@@ -333,6 +333,8 @@ section{position:relative}
 @media(max-width:820px){.ftr .wrap{grid-template-columns:1fr}}
 .ftr .logo{color:#EBF0E9;width:86px}
 .ftr p{max-width:70ch;line-height:1.6}
+.ftr-legal{display:grid;gap:8px}
+.ftr-legal p{margin:0}
 .ftr nav{display:flex;gap:20px;flex-wrap:wrap}
 .ftr nav a{color:#EBF0E9;text-decoration:none;border-bottom:1px solid rgba(235,240,233,.3)}
 
