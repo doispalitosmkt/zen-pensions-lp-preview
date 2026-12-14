@@ -51,6 +51,8 @@ section{position:relative}
 .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .btn-sm{--h:42px;padding:0 18px;font-size:15px}
+.btn .t-sm{display:none}
+@media(max-width:480px){.btn .t-lg{display:none}.btn .t-sm{display:inline}}
 .link{font:500 16px var(--f-display);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid currentColor;padding-bottom:2px}
 
 /* header */
