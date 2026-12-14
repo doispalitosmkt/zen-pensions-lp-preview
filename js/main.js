@@ -136,6 +136,20 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  /* ---------- floating CTA: on once the hero is behind you, off over the form and the footer ---------- */
+  const fab = $('#fab');
+  if (fab) {
+    let heroIn = true, endIn = false;
+    const setFab = () => fab.classList.toggle('on', !heroIn && !endIn);
+    const ends = new Set();
+    new IntersectionObserver(([e]) => { heroIn = e.isIntersecting; setFab(); }, { rootMargin: '0px 0px -50% 0px' }).observe($('.hero'));
+    const endIO = new IntersectionObserver(entries => {
+      entries.forEach(e => e.isIntersecting ? ends.add(e.target) : ends.delete(e.target));
+      endIn = ends.size > 0; setFab();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    [$('#demo'), $('.ftr')].forEach(el => el && endIO.observe(el));
+  }
+
   const chapN = $('#chap-n'), chapT = $('#chap-t');
   let chap = null;
   const setChap = sec => {
@@ -206,8 +220,12 @@
   /* ---------- how it works: auto-advancing stepper ---------- */
   const steps = $$('#steps .step'), panes = $$('.how-vis .pane'), visCap = $('#vis-cap');
   if (steps.length) {
-    const DUR = 5600;
+    const DUR = 7600;
     let cur = 0, elapsed = 0, last = performance.now(), auto = true, hover = false, visible = false;
+    /* phones: every step stays open with its own screen right below it, animated as it scrolls in */
+    const stackMQ = matchMedia('(max-width: 960px)');
+    let stacked = stackMQ.matches;
+    const paneIO = new IntersectionObserver(es => es.forEach(e => { if (stacked && e.isIntersecting) e.target.classList.add('on'); }), { threshold: 0.3 });
     const set = i => {
       cur = i; elapsed = 0;
       steps.forEach((s, k) => {
@@ -218,7 +236,15 @@
       panes.forEach((p, k) => p.classList.toggle('on', k === i));
       if (visCap) visCap.textContent = `Step 0${i + 1} / 0${steps.length}`;
     };
-    steps.forEach((s, i) => $('button', s).addEventListener('click', () => { auto = false; set(i); }));
+    const mode = () => {
+      stacked = stackMQ.matches;
+      if (stacked) {
+        steps.forEach(s => { s.classList.add('on'); $('button', s).setAttribute('aria-expanded', 'true'); $('.prog', s).style.width = '0%'; });
+        panes.forEach(p => { p.classList.remove('on'); paneIO.unobserve(p); paneIO.observe(p); });
+      } else set(cur);
+    };
+    stackMQ.addEventListener('change', mode);
+    steps.forEach((s, i) => $('button', s).addEventListener('click', () => { if (stacked) return; auto = false; set(i); }));
     const how = $('.how');
     how.addEventListener('pointerenter', () => hover = true);
     how.addEventListener('pointerleave', () => hover = false);
@@ -226,11 +252,11 @@
     how.addEventListener('focusout', () => hover = false);
     new IntersectionObserver(([e]) => {
       const was = visible; visible = e.isIntersecting;
-      if (visible && !was && auto && moving()) set(cur);
+      if (visible && !was && auto && moving() && !stacked) set(cur);
     }, { threshold: 0.35 }).observe($('.how-grid'));
     const tick = now => {
       const dt = now - last; last = now;
-      if (auto && moving() && visible && !hover && !document.hidden) {
+      if (!stacked && auto && moving() && visible && !hover && !document.hidden) {
         elapsed += dt;
         const p = Math.min(elapsed / DUR, 1);
         $('.prog', steps[cur]).style.width = `${p * 100}%`;
@@ -239,6 +265,7 @@
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+    mode();
     document.addEventListener('zen:motion', () => { if (!moving()) $('.prog', steps[cur]).style.width = '0%'; });
   }
 
