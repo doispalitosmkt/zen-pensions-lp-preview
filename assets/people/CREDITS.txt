@@ -4,3 +4,4 @@ faq-thinking.webp  https://unsplash.com/photos/4GL0-ynnIXc (Abu Saied; backgroun
 
 Team headshots (ailish.jpg, conor.jpg, killian-portrait.jpg, killian-avatar.jpg) come from each
 person's public LinkedIn profile photo. Swap them for Zen's own approved photos before launch.
+richard.jpg comes from Zen's own team page (https://www.zenpensions.com/why-zen).
