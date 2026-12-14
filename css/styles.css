@@ -597,7 +597,7 @@ section{position:relative}
   .js .seal svg{animation:spin 48s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .js .ftr-mark svg{transform:translateY(46%);transition:transform 1.6s var(--ease)}
-  .js .ftr-mark.in svg{transform:translateY(8%)}
+  .js .ftr-mark.in svg{transform:none}
   .js .arch{clip-path:inset(100% 0 0 0 round 999em 999em 0 0);transition:clip-path 1.4s var(--ease) .15s}
   .js .ready .arch{clip-path:inset(0 0 0 0 round 999em 999em 0 0)}
   .js .stage .win,.js .stage .phone,.js .stage .toast{opacity:0;transform:translateY(8%);transition:opacity 1s var(--ease),transform 1.3s var(--ease)}
