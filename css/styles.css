@@ -2,7 +2,6 @@
 
 @font-face{font-family:"Sora";src:url("../fonts/sora.woff2") format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Noto Sans";src:url("../fonts/notosans.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"VT323";src:url("../fonts/vt323.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("../fonts/geist-mono.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
 :root{
@@ -565,7 +564,7 @@ section{position:relative}
 .ftr-mark{color:#7FA19A;line-height:0;overflow:hidden;margin-top:clamp(28px,4vw,48px)}
 .ftr .ftr-credit{display:flex;justify-content:flex-end;margin-top:24px;padding-top:18px;border-top:1px solid rgba(235,240,233,.14)}
 .ftr-credit a{display:inline-flex;align-items:baseline;gap:7px;font-size:13.5px;color:#9fbab1;text-decoration:none;transition:color .3s}
-.ftr-credit .brand-credit{font:400 21px/1 "VT323",ui-monospace,monospace;letter-spacing:.02em;color:#EBF0E9;border-bottom:1px solid rgba(235,240,233,.35);transition:border-color .3s}
+.ftr-credit .brand-credit{border-bottom:1px solid rgba(235,240,233,.35);transition:border-color .3s}
 .ftr-credit a:hover{color:#EBF0E9}
 .ftr-credit a:hover .brand-credit{border-color:#EBF0E9}
 @media(max-width:600px){.ftr .ftr-credit{justify-content:flex-start}}
