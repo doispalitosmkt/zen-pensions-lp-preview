@@ -1,0 +1,5 @@
+Photos from Unsplash, free to use under the Unsplash License (https://unsplash.com/license).
+employee-app.jpg  https://unsplash.com/photos/yZ_JQfmcP60
+
+Team headshots (ailish.jpg, conor.jpg, killian-portrait.jpg, killian-avatar.jpg) come from each
+person's public LinkedIn profile photo. Swap them for Zen's own approved photos before launch.
